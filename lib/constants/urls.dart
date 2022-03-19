@@ -1,8 +1,5 @@
 abstract class AppUrls {
   static const String baseUrl = 'https://social-media5.p.rapidapi.com';
-  static const String rapidApiHost = 'social-media5.p.rapidapi.com';
-  static const String rapidApiKey =
-      'REMOVED_REVOKED_KEY';
 
 //  Endpoints
   static const String loginEndpoint = '/login';
