@@ -29,7 +29,7 @@ class ResetPasswordView extends StatelessWidget {
               children: [
                 _buildImageHeader(),
                 Dimens.boxHeight16,
-                _buildLoginFields(),
+                _buildResetPasswordFields(),
               ],
             ),
           ),
@@ -57,7 +57,7 @@ class ResetPasswordView extends StatelessWidget {
         ],
       );
 
-  Widget _buildLoginFields() => GetBuilder<PasswordController>(
+  Widget _buildResetPasswordFields() => GetBuilder<PasswordController>(
         builder: (logic) => Expanded(
           child: SingleChildScrollView(
             child: Padding(
@@ -129,9 +129,9 @@ class ResetPasswordView extends StatelessWidget {
                           style: AppStyles.style16Normal,
                         ),
                         Dimens.boxWidth4,
-                        NxTextButton(
+                        const NxTextButton(
                           label: StringValues.getOtp,
-                          onTap: () => RouteManagement.goToForgotPasswordView(),
+                          onTap: RouteManagement.goToForgotPasswordView,
                         ),
                       ],
                     ),

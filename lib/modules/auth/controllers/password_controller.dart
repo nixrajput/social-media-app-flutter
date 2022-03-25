@@ -4,7 +4,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:social_media_app/common/overlay.dart';
-import 'package:social_media_app/constants/secrets.dart';
 import 'package:social_media_app/constants/strings.dart';
 import 'package:social_media_app/constants/urls.dart';
 import 'package:social_media_app/helpers/utils.dart';
@@ -40,7 +39,7 @@ class PasswordController extends GetxController {
       return;
     }
 
-    AppOverlay.showLoadingIndicator();
+    await AppOverlay.showLoadingIndicator();
     _isLoading.value = true;
     update();
 
@@ -49,8 +48,6 @@ class PasswordController extends GetxController {
         Uri.parse(AppUrls.baseUrl + AppUrls.forgotPasswordEndpoint),
         headers: {
           'content-type': 'application/json',
-          'x-rapidapi-host': SecretValues.rapidApiHost,
-          'x-rapidapi-key': SecretValues.rapidApiKey,
         },
         body: jsonEncode({
           'email': email,
@@ -61,7 +58,7 @@ class PasswordController extends GetxController {
 
       if (response.statusCode == 200) {
         _clearResetPasswordTextControllers();
-        AppOverlay.hideLoadingIndicator();
+        await AppOverlay.hideLoadingIndicator();
         _isLoading.value = false;
         update();
         AppUtils.showSnackBar(
@@ -70,7 +67,7 @@ class PasswordController extends GetxController {
         );
         RouteManagement.goToResetPasswordView();
       } else {
-        AppOverlay.hideLoadingIndicator();
+        await AppOverlay.hideLoadingIndicator();
         _isLoading.value = false;
         update();
         AppUtils.showSnackBar(
@@ -79,7 +76,7 @@ class PasswordController extends GetxController {
         );
       }
     } catch (err) {
-      AppOverlay.hideLoadingIndicator();
+      await AppOverlay.hideLoadingIndicator();
       _isLoading.value = false;
       update();
       debugPrint(err.toString());
@@ -118,7 +115,7 @@ class PasswordController extends GetxController {
       return;
     }
 
-    AppOverlay.showLoadingIndicator();
+    await AppOverlay.showLoadingIndicator();
     _isLoading.value = true;
     update();
 
@@ -127,8 +124,6 @@ class PasswordController extends GetxController {
         Uri.parse(AppUrls.baseUrl + AppUrls.resetPasswordEndpoint),
         headers: {
           'content-type': 'application/json',
-          'x-rapidapi-host': SecretValues.rapidApiHost,
-          'x-rapidapi-key': SecretValues.rapidApiKey,
         },
         body: jsonEncode({
           'otp': otp,
@@ -141,7 +136,7 @@ class PasswordController extends GetxController {
 
       if (response.statusCode == 200) {
         _clearResetPasswordTextControllers();
-        AppOverlay.hideLoadingIndicator();
+        await AppOverlay.hideLoadingIndicator();
         _isLoading.value = false;
         update();
         AppUtils.showSnackBar(
@@ -150,7 +145,7 @@ class PasswordController extends GetxController {
         );
         RouteManagement.goToLoginView();
       } else {
-        AppOverlay.hideLoadingIndicator();
+        await AppOverlay.hideLoadingIndicator();
         _isLoading.value = false;
         update();
         AppUtils.showSnackBar(
@@ -159,7 +154,7 @@ class PasswordController extends GetxController {
         );
       }
     } catch (err) {
-      AppOverlay.hideLoadingIndicator();
+      await AppOverlay.hideLoadingIndicator();
       _isLoading.value = false;
       update();
       debugPrint(err.toString());

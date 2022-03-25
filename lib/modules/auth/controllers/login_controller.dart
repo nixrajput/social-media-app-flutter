@@ -4,14 +4,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:social_media_app/common/overlay.dart';
-import 'package:social_media_app/constants/secrets.dart';
 import 'package:social_media_app/constants/strings.dart';
 import 'package:social_media_app/constants/urls.dart';
 import 'package:social_media_app/helpers/utils.dart';
 import 'package:social_media_app/models/login_model.dart';
 import 'package:social_media_app/modules/auth/controllers/auth_controller.dart';
 import 'package:social_media_app/modules/auth/helpers/helper_func.dart';
-import 'package:social_media_app/routes/route_management.dart';
 
 class LoginController extends GetxController {
   static LoginController get find => Get.find();
@@ -49,7 +47,7 @@ class LoginController extends GetxController {
     }
 
     _isLoading.value = true;
-    AppOverlay.showLoadingIndicator();
+    await AppOverlay.showLoadingIndicator();
     update();
 
     try {
@@ -57,8 +55,6 @@ class LoginController extends GetxController {
         Uri.parse(AppUrls.baseUrl + AppUrls.loginEndpoint),
         headers: {
           'content-type': 'application/json',
-          'x-rapidapi-host': SecretValues.rapidApiHost,
-          'x-rapidapi-key': SecretValues.rapidApiKey,
         },
         body: jsonEncode({
           'email': email,
@@ -80,20 +76,17 @@ class LoginController extends GetxController {
 
         _auth.setToken = _token;
         _auth.setExpiresAt = _expiresAt;
-
         _auth.autoLogout();
-        await _auth.getProfileDetails();
         _clearLoginTextControllers();
-        AppOverlay.hideLoadingIndicator();
+        await AppOverlay.hideLoadingIndicator();
         _isLoading.value = false;
         update();
         AppUtils.showSnackBar(
           StringValues.loginSuccessful,
           StringValues.success,
         );
-        RouteManagement.goToHomeView();
       } else {
-        AppOverlay.hideLoadingIndicator();
+        await AppOverlay.hideLoadingIndicator();
         _isLoading.value = false;
         update();
         AppUtils.showSnackBar(
@@ -102,7 +95,7 @@ class LoginController extends GetxController {
         );
       }
     } catch (err) {
-      AppOverlay.hideLoadingIndicator();
+      await AppOverlay.hideLoadingIndicator();
       _isLoading.value = false;
       update();
       debugPrint(err.toString());
@@ -115,7 +108,7 @@ class LoginController extends GetxController {
 
   Future<void> login() async {
     AppUtils.closeFocus();
-    _login(
+    await _login(
       emailTextController.text.trim(),
       passwordTextController.text.trim(),
     );
