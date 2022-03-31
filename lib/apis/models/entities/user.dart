@@ -1,7 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:social_media_app/apis/models/entities/phone.dart';
 import 'package:social_media_app/apis/models/entities/user_avatar.dart';
-import 'package:social_media_app/apis/models/entities/user_post.dart';
 
 part 'user.g.dart';
 
@@ -25,10 +24,6 @@ class User {
     required this.accountStatus,
     required this.isVerified,
     required this.createdAt,
-    this.token,
-    this.expiresAt,
-    this.resetPasswordToken,
-    this.resetPasswordExpire,
     this.lastActive,
   });
 
@@ -67,7 +62,7 @@ class User {
   String? about;
 
   @JsonKey(name: 'posts')
-  List<UserPost> posts;
+  List<dynamic> posts;
 
   @JsonKey(name: 'followers')
   List<dynamic> followers;
@@ -86,18 +81,6 @@ class User {
 
   @JsonKey(name: 'isVerified')
   bool isVerified;
-
-  @JsonKey(name: 'token')
-  String? token;
-
-  @JsonKey(name: 'expiresAt')
-  String? expiresAt;
-
-  @JsonKey(name: 'resetPasswordToken')
-  String? resetPasswordToken;
-
-  @JsonKey(name: 'resetPasswordExpire')
-  String? resetPasswordExpire;
 
   @JsonKey(name: 'lastActive')
   DateTime? lastActive;
