@@ -1,12 +1,10 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:social_media_app/common/custom_app_bar.dart';
-import 'package:social_media_app/common/elevated_card.dart';
 import 'package:social_media_app/common/primary_filled_btn.dart';
-import 'package:social_media_app/common/primary_text_field.dart';
 import 'package:social_media_app/constants/dimens.dart';
 import 'package:social_media_app/constants/strings.dart';
+import 'package:social_media_app/constants/styles.dart';
 import 'package:social_media_app/modules/user/controllers/edit_about_controller.dart';
 
 class EditAboutView extends StatelessWidget {
@@ -21,15 +19,31 @@ class EditAboutView extends StatelessWidget {
           child: SizedBox(
             width: Dimens.screenWidth,
             height: Dimens.screenHeight,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const NxAppBar(
-                  title: StringValues.about,
-                ),
-                _buildEditBody(),
-              ],
+            child: GetBuilder<AboutController>(
+              builder: (logic) => Stack(
+                children: [
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const NxAppBar(
+                        title: StringValues.about,
+                      ),
+                      _buildBody(logic),
+                    ],
+                  ),
+                  Positioned(
+                    bottom: Dimens.zero,
+                    left: Dimens.zero,
+                    right: Dimens.zero,
+                    child: NxFilledButton(
+                      borderRadius: Dimens.zero,
+                      onTap: logic.updateAbout,
+                      label: StringValues.save,
+                    ),
+                  )
+                ],
+              ),
             ),
           ),
         ),
@@ -37,35 +51,30 @@ class EditAboutView extends StatelessWidget {
     );
   }
 
-  Widget _buildEditBody() => Expanded(
+  Widget _buildBody(AboutController logic) => Expanded(
         child: SingleChildScrollView(
-          child: NxElevatedCard(
-            child: Padding(
-              padding: Dimens.edgeInsets8,
-              child: GetBuilder<AboutController>(
-                builder: (logic) => FocusScope(
-                  node: logic.focusNode,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      NxTextField(
-                        label: StringValues.about,
-                        editingController: logic.aboutTextController,
-                        icon: CupertinoIcons.at,
-                        onEditingComplete: logic.focusNode.unfocus,
-                        inputType: TextInputType.multiline,
-                        maxLines: 4,
-                      ),
-                      Dimens.boxHeight40,
-                      NxFilledButton(
-                        onTap: logic.updateAbout,
-                        label: StringValues.save,
-                      ),
-                      Dimens.boxHeight16,
-                    ],
+          child: Padding(
+            padding: Dimens.edgeInsets8,
+            child: FocusScope(
+              node: logic.focusNode,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Dimens.boxHeight20,
+                  TextFormField(
+                    decoration: const InputDecoration(
+                      hintText: StringValues.writeSomethingAboutYou,
+                      border: OutlineInputBorder(),
+                    ),
+                    keyboardType: TextInputType.multiline,
+                    maxLines: 4,
+                    style: AppStyles.style16Normal,
+                    controller: logic.aboutTextController,
+                    onEditingComplete: logic.focusNode.unfocus,
                   ),
-                ),
+                  Dimens.boxHeight16,
+                ],
               ),
             ),
           ),

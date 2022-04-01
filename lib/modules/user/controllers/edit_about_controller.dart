@@ -39,6 +39,8 @@ class AboutController extends GetxController {
   }
 
   Future<void> _updateAbout(String about) async {
+    if (about.isEmpty) return;
+
     final body = {'about': about};
 
     await AppOverlay.showLoadingIndicator();
@@ -74,11 +76,8 @@ class AboutController extends GetxController {
       await AppOverlay.hideLoadingIndicator();
       _isLoading.value = false;
       update();
+      AppUtils.printLog('Edit About Error');
       AppUtils.printLog(err);
-      AppUtils.showSnackBar(
-        '${StringValues.errorOccurred}: ${err.toString()}',
-        StringValues.error,
-      );
     }
   }
 
