@@ -17,7 +17,9 @@ import 'package:social_media_app/constants/colors.dart';
 import 'package:social_media_app/constants/dimens.dart';
 import 'package:social_media_app/constants/strings.dart';
 import 'package:social_media_app/constants/styles.dart';
+import 'package:social_media_app/helpers/utils.dart';
 import 'package:social_media_app/modules/home/controllers/post_controller.dart';
+import 'package:social_media_app/routes/route_management.dart';
 
 class PostWidget extends StatelessWidget {
   PostWidget({
@@ -28,6 +30,7 @@ class PostWidget extends StatelessWidget {
   final Post post;
 
   final _auth = AuthController.find;
+  final _postController = PostController.find;
 
   @override
   Widget build(BuildContext context) {
@@ -61,13 +64,21 @@ class PostWidget extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     post.owner.avatar == null
-                        ? NxCircleAssetImage(
-                            imgAsset: AssetValues.avatar,
-                            radius: Dimens.twenty,
+                        ? GestureDetector(
+                            onTap: () => RouteManagement.goToUserProfileView(
+                                post.owner.id),
+                            child: NxCircleAssetImage(
+                              imgAsset: AssetValues.avatar,
+                              radius: Dimens.twenty,
+                            ),
                           )
-                        : NxCircleNetworkImage(
-                            imageUrl: post.owner.avatar!.url,
-                            radius: Dimens.twenty,
+                        : GestureDetector(
+                            onTap: () => RouteManagement.goToUserProfileView(
+                                post.owner.id),
+                            child: NxCircleNetworkImage(
+                              imageUrl: post.owner.avatar!.url,
+                              radius: Dimens.twenty,
+                            ),
                           ),
                     Dimens.boxWidth8,
                     Column(
@@ -75,17 +86,25 @@ class PostWidget extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          "${post.owner.fname} ${post.owner.lname}",
-                          style: AppStyles.style16Bold,
+                        GestureDetector(
+                          onTap: () => RouteManagement.goToUserProfileView(
+                              post.owner.id),
+                          child: Text(
+                            "${post.owner.fname} ${post.owner.lname}",
+                            style: AppStyles.style16Bold,
+                          ),
                         ),
-                        Text(
-                          "@${post.owner.uname}",
-                          style: TextStyle(
-                            color: Theme.of(Get.context!)
-                                .textTheme
-                                .subtitle1!
-                                .color,
+                        GestureDetector(
+                          onTap: () => RouteManagement.goToUserProfileView(
+                              post.owner.id),
+                          child: Text(
+                            "@${post.owner.uname}",
+                            style: TextStyle(
+                              color: Theme.of(Get.context!)
+                                  .textTheme
+                                  .subtitle1!
+                                  .color,
+                            ),
                           ),
                         )
                       ],
@@ -95,7 +114,40 @@ class PostWidget extends StatelessWidget {
                 NxIconButton(
                   icon: CupertinoIcons.chevron_down,
                   iconSize: Dimens.twenty,
-                  onTap: () {},
+                  onTap: () {
+                    AppUtils.showBottomSheet(
+                      [
+                        // if (post.owner.id == _auth.profileData.user!.id)
+                        //   ListTile(
+                        //     onTap: () {
+                        //       AppUtils.closeBottomSheet();
+                        //       _postController.deletePost(post.id);
+                        //     },
+                        //     leading: const Icon(CupertinoIcons.delete),
+                        //     title: Text(
+                        //       StringValues.delete,
+                        //       style: AppStyles.style16Bold,
+                        //     ),
+                        //   ),
+                        ListTile(
+                          onTap: AppUtils.closeBottomSheet,
+                          leading: const Icon(CupertinoIcons.share),
+                          title: Text(
+                            StringValues.share,
+                            style: AppStyles.style16Bold,
+                          ),
+                        ),
+                        ListTile(
+                          onTap: AppUtils.closeBottomSheet,
+                          leading: const Icon(CupertinoIcons.reply),
+                          title: Text(
+                            StringValues.report,
+                            style: AppStyles.style16Bold,
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ],
             ),
@@ -103,24 +155,22 @@ class PostWidget extends StatelessWidget {
         ),
       );
 
-  Widget _buildPostBody() => GetBuilder<PostController>(
-        builder: (logic) => GestureDetector(
-          onDoubleTap: () {
-            logic.toggleLikePost(post.id);
-          },
-          child: FlutterCarousel(
-            options: CarouselOptions(
-              height: Dimens.screenWidth,
-              floatingIndicator: true,
-              viewportFraction: 1.0,
-              slideIndicator: CircularWaveSlideIndicator(),
-            ),
-            items: post.images!
-                .map((img) => NxNetworkImage(
-                      imageUrl: img.url,
-                    ))
-                .toList(),
+  Widget _buildPostBody() => GestureDetector(
+        onDoubleTap: () {
+          _postController.toggleLikePost(post.id);
+        },
+        child: FlutterCarousel(
+          options: CarouselOptions(
+            height: Dimens.screenWidth,
+            floatingIndicator: true,
+            viewportFraction: 1.0,
+            slideIndicator: CircularWaveSlideIndicator(),
           ),
+          items: post.images!
+              .map((img) => NxNetworkImage(
+                    imageUrl: img.url,
+                  ))
+              .toList(),
         ),
       );
 
@@ -131,57 +181,52 @@ class PostWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                GetBuilder<PostController>(
-                  builder: (controller) {
-                    var postIndex = controller.postData!.posts!
-                        .indexWhere((element) => element.id == post.id);
-                    var tempPost =
-                        controller.postData!.posts!.elementAt(postIndex);
-                    return Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        NxIconButton(
-                          icon: tempPost.likes
-                                  .contains(_auth.profileData.user?.id)
-                              ? CupertinoIcons.heart_solid
-                              : CupertinoIcons.heart,
-                          onTap: () {
-                            controller.toggleLikePost(post.id);
-                          },
-                          iconColor: tempPost.likes
-                                  .contains(_auth.profileData.user?.id)
-                              ? ColorValues.primaryColor
-                              : ColorValues.grayColor,
-                        ),
-                        Dimens.boxWidth4,
-                        if (tempPost.likes.isNotEmpty)
-                          Text(
-                            '${tempPost.likes.length} likes',
-                            style: AppStyles.style14Bold,
-                          ),
-                      ],
-                    );
+                NxIconButton(
+                  icon: post.likes.contains(_auth.profileData.user?.id)
+                      ? CupertinoIcons.heart_solid
+                      : CupertinoIcons.heart,
+                  onTap: () {
+                    _postController.toggleLikePost(post.id);
                   },
+                  iconColor: post.likes.contains(_auth.profileData.user?.id)
+                      ? ColorValues.primaryColor
+                      : ColorValues.grayColor,
                 ),
-                Dimens.boxHeight4,
-                NxTextButton(
-                  label: 'View All Comments',
-                  onTap: () {},
-                  textColor: ColorValues.grayColor,
-                ),
+                Dimens.boxWidth4,
+                if (post.likes.isNotEmpty)
+                  Text(
+                    '${post.likes.length} likes',
+                    style: AppStyles.style14Bold,
+                  ),
               ],
             ),
-            Dimens.boxHeight4,
-            if (post.caption != null)
-              Text(
-                post.caption!,
-                style: AppStyles.style16Normal,
+            if (post.caption != null && post.caption!.isNotEmpty)
+              Dimens.boxHeight4,
+            if (post.caption != null && post.caption!.isNotEmpty)
+              Row(
+                children: [
+                  Text(
+                    post.owner.uname,
+                    style: AppStyles.style14Bold,
+                  ),
+                  Dimens.boxWidth4,
+                  Text(
+                    post.caption!,
+                    style: AppStyles.style14Normal,
+                  ),
+                ],
               ),
+            Dimens.boxHeight4,
+            NxTextButton(
+              label: 'View All Comments',
+              onTap: () {},
+              textColor: ColorValues.grayColor,
+              fontSize: Dimens.fourteen,
+            ),
+            Dimens.boxHeight4,
             Text(
               GetTimeAgo.parse(post.createdAt),
               style: TextStyle(

@@ -1,5 +1,4 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:social_media_app/apis/models/entities/phone.dart';
 import 'package:social_media_app/apis/models/entities/user_avatar.dart';
 
 part 'user.g.dart';
@@ -13,14 +12,8 @@ class User {
     required this.email,
     required this.uname,
     this.avatar,
-    this.phone,
-    this.gender,
-    this.dob,
-    this.about,
-    required this.posts,
     required this.followers,
     required this.following,
-    required this.role,
     required this.accountStatus,
     required this.isVerified,
     required this.createdAt,
@@ -48,29 +41,11 @@ class User {
   @JsonKey(name: 'avatar')
   UserAvatar? avatar;
 
-  @JsonKey(name: 'phone')
-  Phone? phone;
-
-  @JsonKey(name: 'gender')
-  String? gender;
-
-  @JsonKey(name: 'dob')
-  String? dob;
-
-  @JsonKey(name: 'about')
-  String? about;
-
-  @JsonKey(name: 'posts')
-  List<dynamic> posts;
-
   @JsonKey(name: 'followers')
   List<dynamic> followers;
 
   @JsonKey(name: 'following')
   List<dynamic> following;
-
-  @JsonKey(name: 'role')
-  String role;
 
   @JsonKey(name: 'accountStatus')
   String accountStatus;
