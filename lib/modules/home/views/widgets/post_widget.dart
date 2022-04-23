@@ -205,9 +205,9 @@ class PostWidget extends StatelessWidget {
                     style: AppStyles.style14Bold,
                   ),
                 Dimens.boxWidth16,
-                const NxIconButton(
+                NxIconButton(
                   icon: CupertinoIcons.chat_bubble,
-                  onTap: RouteManagement.goToPostDetailsView,
+                  onTap: () => RouteManagement.goToPostDetailsView(post.id),
                 ),
                 Dimens.boxWidth4,
                 if (post.comments.isNotEmpty)
@@ -237,7 +237,7 @@ class PostWidget extends StatelessWidget {
             if (post.comments.isNotEmpty)
               NxTextButton(
                 label: 'View All Comments',
-                onTap: RouteManagement.goToPostDetailsView,
+                onTap: () => RouteManagement.goToPostDetailsView(post.id),
                 textColor: ColorValues.grayColor,
                 fontSize: Dimens.fourteen,
               ),
