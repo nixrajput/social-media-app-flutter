@@ -2,13 +2,12 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:social_media_app/apis/models/responses/comments_response.dart';
 import 'package:social_media_app/apis/providers/api_provider.dart';
-import 'package:social_media_app/apis/services/auth_controller.dart';
+import 'package:social_media_app/apis/services/auth_service.dart';
 import 'package:social_media_app/constants/colors.dart';
 import 'package:social_media_app/constants/dimens.dart';
 import 'package:social_media_app/constants/strings.dart';
@@ -18,7 +17,7 @@ import 'package:social_media_app/helpers/utils.dart';
 class CommentController extends GetxController {
   static CommentController get find => Get.find();
 
-  final _auth = AuthController.find;
+  final _auth = AuthService.find;
   final _apiProvider = ApiProvider(http.Client());
 
   final _isLoading = false.obs;
