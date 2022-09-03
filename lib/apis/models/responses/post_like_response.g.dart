@@ -17,7 +17,7 @@ PostLikeResponse _$PostLikeResponseFromJson(Map<String, dynamic> json) =>
       hasNextPage: json['hasNextPage'] as bool?,
       nextPage: json['nextPage'] as String?,
       results: (json['results'] as List<dynamic>?)
-          ?.map((e) => PostLikeDetails.fromJson(e as Map<String, dynamic>))
+          ?.map((e) => LikeDetails.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 

@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:social_media_app/apis/models/entities/post_like_details.dart';
+import 'package:social_media_app/apis/models/entities/like_details.dart';
 
 part 'post_like_response.g.dart';
 
@@ -48,7 +48,7 @@ class PostLikeResponse extends Equatable {
   final String? nextPage;
 
   @JsonKey(name: 'results')
-  final List<PostLikeDetails>? results;
+  final List<LikeDetails>? results;
 
   @override
   List<Object?> get props => <Object?>[

@@ -11,7 +11,8 @@ Comment _$CommentFromJson(Map<String, dynamic> json) => Comment(
       comment: json['comment'] as String,
       user: User.fromJson(json['user'] as Map<String, dynamic>),
       post: json['post'] as String,
-      likes: json['likes'] as List<dynamic>,
+      likesCount: json['likesCount'] as int,
+      commentStatus: json['commentStatus'] as String,
       createdAt: DateTime.parse(json['createdAt'] as String),
     );
 
@@ -20,6 +21,7 @@ Map<String, dynamic> _$CommentToJson(Comment instance) => <String, dynamic>{
       'comment': instance.comment,
       'user': instance.user,
       'post': instance.post,
-      'likes': instance.likes,
+      'likesCount': instance.likesCount,
+      'commentStatus': instance.commentStatus,
       'createdAt': instance.createdAt.toIso8601String(),
     };
