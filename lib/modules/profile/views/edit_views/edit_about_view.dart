@@ -38,7 +38,7 @@ class EditAboutView extends StatelessWidget {
     );
   }
 
-  Widget _buildBody() => GetBuilder<AboutController>(
+  Widget _buildBody() => GetBuilder<EditAboutController>(
         builder: (logic) => Expanded(
           child: SingleChildScrollView(
             child: Padding(
