@@ -2,11 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:cloudinary/cloudinary.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:social_media_app/apis/providers/api_provider.dart';
 import 'package:social_media_app/apis/services/auth_service.dart';
+import 'package:social_media_app/constants/secrets.dart';
 import 'package:social_media_app/constants/strings.dart';
+import 'package:social_media_app/extensions/file_extensions.dart';
 import 'package:social_media_app/helpers/utils.dart';
 import 'package:social_media_app/modules/home/controllers/profile_controller.dart';
 
@@ -26,6 +29,11 @@ class EditProfilePictureController extends GetxController {
 
   File? get pickedImage => _pickedImage.value;
 
+  var cloudName = const String.fromEnvironment('CLOUDINARY_CLOUD_NAME',
+      defaultValue: AppSecrets.cloudinaryCloudName);
+  var uploadPreset = const String.fromEnvironment('CLOUDINARY_UPLOAD_PRESET',
+      defaultValue: AppSecrets.uploadPreset);
+
   Future<void> chooseImage() async {
     _pickedImage.value = await AppUtils.selectSingleImage();
 
@@ -36,32 +44,61 @@ class EditProfilePictureController extends GetxController {
   }
 
   Future<void> _uploadProfilePicture() async {
-    AppUtils.printLog("Update Profile Picture Request...");
+    final cloudinary = Cloudinary.unsignedConfig(cloudName: cloudName);
+    AppUtils.printLog("Update Profile Picture Request");
+
+    var filePath = _pickedImage.value!.path;
+    var sizeInKb = _pickedImage.value!.sizeToKb();
+    if (sizeInKb > 2048) {
+      AppUtils.showSnackBar(
+        'Image file size must be lower than 2 MB',
+        StringValues.warning,
+      );
+      return;
+    }
+
     AppUtils.showLoadingDialog();
     _isLoading.value = true;
     update();
 
-    try {
-      final fileStream = http.ByteStream(pickedImage!.openRead());
-      final fileLength = await pickedImage!.length();
-      final multiPartFile = http.MultipartFile(
-        "avatar",
-        fileStream,
-        fileLength,
-        filename: pickedImage!.path,
-      );
+    String? publicId = '';
+    String? url = '';
 
+    await cloudinary
+        .unsignedUpload(
+      uploadPreset: uploadPreset,
+      file: filePath,
+      resourceType: CloudinaryResourceType.image,
+      folder: "social_media_api/avatars",
+      progressCallback: (count, total) {
+        var progress = ((count / total) * 100).toStringAsFixed(2);
+        AppUtils.printLog('Uploading : $progress %');
+      },
+    )
+        .then((value) {
+      publicId = value.publicId;
+      url = value.secureUrl;
+    }).catchError((err) {
+      AppUtils.printLog(err);
+      AppUtils.showSnackBar('image upload failed.', StringValues.error);
+    });
+
+    final body = {
+      "public_id": publicId,
+      "url": url,
+    };
+
+    try {
       final response = await _apiProvider.uploadProfilePicture(
         _auth.token,
-        multiPartFile,
+        body,
       );
 
-      final responseDataFromStream = await http.Response.fromStream(response);
-      final decodedData =
-          jsonDecode(utf8.decode(responseDataFromStream.bodyBytes));
+      final decodedData = jsonDecode(utf8.decode(response.bodyBytes));
 
       if (response.statusCode == 200) {
         AppUtils.closeDialog();
+        AppUtils.printLog("Update Profile Picture Success");
         await _profile.fetchProfileDetails(fetchPost: false);
         _isLoading.value = false;
         update();
@@ -71,6 +108,7 @@ class EditProfilePictureController extends GetxController {
         );
       } else {
         AppUtils.closeDialog();
+        AppUtils.printLog("Update Profile Picture Error");
         _isLoading.value = false;
         update();
         AppUtils.showSnackBar(
@@ -80,19 +118,21 @@ class EditProfilePictureController extends GetxController {
       }
     } on SocketException {
       AppUtils.closeDialog();
+      AppUtils.printLog("Update Profile Picture Error");
       _isLoading.value = false;
       update();
       AppUtils.printLog(StringValues.internetConnError);
       AppUtils.showSnackBar(StringValues.internetConnError, StringValues.error);
     } on TimeoutException {
       AppUtils.closeDialog();
+      AppUtils.printLog("Update Profile Picture Error");
       _isLoading.value = false;
       update();
-      AppUtils.printLog(StringValues.connTimedOut);
       AppUtils.printLog(StringValues.connTimedOut);
       AppUtils.showSnackBar(StringValues.connTimedOut, StringValues.error);
     } on FormatException catch (e) {
       AppUtils.closeDialog();
+      AppUtils.printLog("Update Profile Picture Error");
       _isLoading.value = false;
       update();
       AppUtils.printLog(StringValues.formatExcError);
@@ -100,6 +140,7 @@ class EditProfilePictureController extends GetxController {
       AppUtils.showSnackBar(StringValues.errorOccurred, StringValues.error);
     } catch (exc) {
       AppUtils.closeDialog();
+      AppUtils.printLog("Update Profile Picture Error");
       _isLoading.value = false;
       update();
       AppUtils.printLog(StringValues.errorOccurred);
@@ -109,7 +150,7 @@ class EditProfilePictureController extends GetxController {
   }
 
   Future<void> _removeProfilePicture() async {
-    AppUtils.printLog("Remove Profile Picture Request...");
+    AppUtils.printLog("Remove Profile Picture Request");
     AppUtils.showLoadingDialog();
     _isLoading.value = true;
     update();
@@ -120,6 +161,7 @@ class EditProfilePictureController extends GetxController {
 
       if (response.statusCode == 200) {
         AppUtils.closeDialog();
+        AppUtils.printLog("Remove Profile Picture Success");
         await _profile.fetchProfileDetails();
         _isLoading.value = false;
         update();
@@ -129,6 +171,7 @@ class EditProfilePictureController extends GetxController {
         );
       } else {
         AppUtils.closeDialog();
+        AppUtils.printLog("Remove Profile Picture Error");
         _isLoading.value = false;
         update();
         AppUtils.showSnackBar(
@@ -138,19 +181,21 @@ class EditProfilePictureController extends GetxController {
       }
     } on SocketException {
       AppUtils.closeDialog();
+      AppUtils.printLog("Remove Profile Picture Error");
       _isLoading.value = false;
       update();
       AppUtils.printLog(StringValues.internetConnError);
       AppUtils.showSnackBar(StringValues.internetConnError, StringValues.error);
     } on TimeoutException {
       AppUtils.closeDialog();
+      AppUtils.printLog("Remove Profile Picture Error");
       _isLoading.value = false;
       update();
-      AppUtils.printLog(StringValues.connTimedOut);
       AppUtils.printLog(StringValues.connTimedOut);
       AppUtils.showSnackBar(StringValues.connTimedOut, StringValues.error);
     } on FormatException catch (e) {
       AppUtils.closeDialog();
+      AppUtils.printLog("Remove Profile Picture Error");
       _isLoading.value = false;
       update();
       AppUtils.printLog(StringValues.formatExcError);
@@ -158,6 +203,7 @@ class EditProfilePictureController extends GetxController {
       AppUtils.showSnackBar(StringValues.errorOccurred, StringValues.error);
     } catch (exc) {
       AppUtils.closeDialog();
+      AppUtils.printLog("Remove Profile Picture Error");
       _isLoading.value = false;
       update();
       AppUtils.printLog(StringValues.errorOccurred);
