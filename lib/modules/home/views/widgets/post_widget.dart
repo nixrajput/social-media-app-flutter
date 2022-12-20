@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_carousel_widget/flutter_carousel_widget.dart';
 import 'package:get/get.dart';
@@ -42,128 +43,144 @@ class PostWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          _buildPostHead(),
-          _buildPostBody(),
+          _buildPostHead(context),
+          _buildPostBody(context),
           Dimens.boxHeight4,
-          _buildPostFooter(),
+          _buildPostFooter(context),
         ],
       ),
     );
   }
 
-  Widget _buildPostHead() => Padding(
+  Widget _buildPostHead(BuildContext context) => Padding(
         padding: Dimens.edgeInsets8,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
+        child: Row(
           mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            GestureDetector(
+              onTap: () => RouteManagement.goToUserProfileView(
+                post.owner.id,
+              ),
+              child: AvatarWidget(
+                avatar: post.owner.avatar,
+                size: Dimens.twentyFour,
+              ),
+            ),
+            Dimens.boxWidth8,
+            Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _buildFullName(context),
+                  _buildUsername(context),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+
+  Widget _buildFullName(BuildContext context) => Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Flexible(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Expanded(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      GestureDetector(
-                        onTap: () => RouteManagement.goToUserProfileView(
-                          post.owner.id,
-                        ),
-                        child: AvatarWidget(
-                          avatar: post.owner.avatar,
-                          size: Dimens.twenty,
-                        ),
+                Flexible(
+                  child: RichText(
+                    text: TextSpan(
+                      text: '${post.owner.fname} ${post.owner.lname}',
+                      //text: 'gdgdrhth hrthtry hjthtu jytkuyik kyiy7u',
+                      style: AppStyles.style14Bold.copyWith(
+                        color: Theme.of(context).textTheme.bodyText1!.color,
                       ),
-                      Dimens.boxWidth8,
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            _buildFullName(),
-                            _buildUsername(),
-                          ],
-                        ),
-                      ),
-                    ],
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () =>
+                            RouteManagement.goToUserProfileView(post.owner.id),
+                    ),
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                Expanded(
-                  flex: 0,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
+                if (post.owner.isVerified)
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Dimens.boxWidth16,
-                      NxIconButton(
-                        icon: CupertinoIcons.ellipsis_vertical,
-                        iconSize: Dimens.twenty,
-                        iconColor:
-                            Theme.of(Get.context!).textTheme.bodyText1!.color,
-                        onTap: _showHeaderOptionBottomSheet,
+                      Dimens.boxWidth4,
+                      Icon(
+                        Icons.verified,
+                        color: ColorValues.primaryColor,
+                        size: Dimens.sixTeen,
                       ),
                     ],
                   ),
+              ],
+            ),
+          ),
+          Flexible(
+            flex: 0,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Dimens.boxWidth12,
+                _buildPostTime(context),
+                Dimens.boxWidth4,
+                NxIconButton(
+                  icon: Icons.more_vert,
+                  iconSize: Dimens.sixTeen,
+                  iconColor: Theme.of(context).textTheme.bodyText1!.color,
+                  onTap: _showHeaderOptionBottomSheet,
                 ),
               ],
             ),
-          ],
-        ),
+          ),
+        ],
       );
 
-  Widget _buildFullName() => GestureDetector(
-        onTap: () => RouteManagement.goToUserProfileView(
-          post.owner.id,
+  Widget _buildPostTime(BuildContext context) {
+    GetTimeAgo.setCustomLocaleMessages('en', CustomMessages());
+    return GetTimeAgoWidget(
+      date: post.createdAt,
+      pattern: 'dd MMM yy',
+      builder: (BuildContext context, String value) => Text(
+        value,
+        style: AppStyles.style12Normal.copyWith(
+          color: Theme.of(context).textTheme.subtitle1!.color,
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Flexible(
-              child: RichText(
-                text: TextSpan(
-                  text: '${post.owner.fname} ${post.owner.lname}',
-                  style: AppStyles.style13Bold.copyWith(
-                    color: Theme.of(Get.context!).textTheme.bodyText1!.color,
-                  ),
-                ),
-                overflow: TextOverflow.ellipsis,
-                maxLines: 1,
-              ),
-            ),
-            if (post.owner.isVerified) Dimens.boxWidth4,
-            if (post.owner.isVerified)
-              Icon(
-                CupertinoIcons.checkmark_seal_fill,
-                color: Theme.of(Get.context!).brightness == Brightness.dark
-                    ? Theme.of(Get.context!).textTheme.bodyText1?.color
-                    : ColorValues.primaryColor,
-                size: Dimens.fourteen,
-              )
-          ],
-        ),
-      );
+      ),
+    );
+  }
 
-  Widget _buildUsername() => RichText(
+  Widget _buildUsername(BuildContext context) => RichText(
         text: TextSpan(
           text: post.owner.uname,
           style: AppStyles.style13Normal.copyWith(
-            color: Theme.of(Get.context!).textTheme.subtitle1!.color,
+            color: Theme.of(context).textTheme.subtitle1!.color,
           ),
         ),
         overflow: TextOverflow.ellipsis,
         maxLines: 1,
       );
 
-  Widget _buildPostBody() {
+  Widget _buildPostBody(BuildContext context) {
     var currentItem = 0;
     return StatefulBuilder(
       builder: (context, setInnerState) {
         return Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (post.caption != null && post.caption!.isNotEmpty)
+              _buildCaption(),
             GestureDetector(
               onDoubleTap: () => controller?.toggleLikePost(post),
               child: FlutterCarousel(
@@ -232,143 +249,116 @@ class PostWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildPostFooter() => Padding(
-        padding: Dimens.edgeInsets0_8,
+  Padding _buildCaption() {
+    return Padding(
+      padding: Dimens.edgeInsets8.copyWith(
+        top: Dimens.zero,
+      ),
+      child: NxExpandableText(text: post.caption!),
+    );
+  }
+
+  Widget _buildPostFooter(BuildContext context) => Padding(
+        padding: Dimens.edgeInsetsHorizDefault,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (post.caption != null && post.caption!.isNotEmpty)
-              Dimens.boxHeight4,
-            if (post.caption != null && post.caption!.isNotEmpty)
-              NxExpandableText(text: post.caption!),
-            Dimens.dividerWithHeight,
             Padding(
-              padding: Dimens.edgeInsets0_2,
+              padding: Dimens.edgeInsets8_0,
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  _buildLikeCount(),
-                  Dimens.boxWidth16,
-                  _buildCommentCount(),
-                ],
-              ),
-            ),
-            Dimens.boxHeight8,
-            Padding(
-              padding: Dimens.edgeInsets0_2,
-              child: _buildPostTime(),
-            ),
-            Dimens.dividerWithHeight,
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                GestureDetector(
-                  onTap: () => controller?.toggleLikePost(post),
-                  child: CircleAvatar(
-                    backgroundColor:
-                        Theme.of(Get.context!).scaffoldBackgroundColor,
-                    radius: Dimens.twenty,
-                    child: Icon(
-                      post.isLiked ? Icons.favorite : Icons.favorite_outline,
-                      color: post.isLiked
-                          ? ColorValues.errorColor
-                          : ColorValues.grayColor,
+                  /// Like Button
+                  GestureDetector(
+                    onTap: () => controller?.toggleLikePost(post),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          post.isLiked
+                              ? Icons.favorite
+                              : Icons.favorite_outline,
+                          size: Dimens.twenty,
+                          color: post.isLiked
+                              ? ColorValues.errorColor
+                              : ColorValues.grayColor,
+                        ),
+                        Dimens.boxWidth2,
+                        Text(
+                          '${post.likesCount}'.toCountingFormat(),
+                          style: AppStyles.style13Normal.copyWith(
+                            color: post.isLiked
+                                ? ColorValues.errorColor
+                                : ColorValues.grayColor,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-                GestureDetector(
-                  onTap: () => RouteManagement.goToPostCommentsView(post.id!),
-                  child: CircleAvatar(
-                    backgroundColor:
-                        Theme.of(Get.context!).scaffoldBackgroundColor,
-                    radius: Dimens.twenty,
-                    child: const Icon(
-                      Icons.messenger_outline,
-                      color: ColorValues.grayColor,
+
+                  /// Comment Button
+                  GestureDetector(
+                    onTap: () => RouteManagement.goToPostCommentsView(post.id!),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.comment_outlined,
+                          size: Dimens.twenty,
+                          color: ColorValues.grayColor,
+                        ),
+                        Dimens.boxWidth2,
+                        Text(
+                          '${post.commentsCount}'.toCountingFormat(),
+                          style: AppStyles.style13Normal.copyWith(
+                            color: ColorValues.grayColor,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-                CircleAvatar(
-                  backgroundColor:
-                      Theme.of(Get.context!).scaffoldBackgroundColor,
-                  radius: Dimens.twenty,
-                  child: const Icon(
-                    Icons.bookmark_outline,
+
+                  /// RePost Button
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.repeat_outlined,
+                        size: Dimens.twenty,
+                        color: ColorValues.grayColor,
+                      ),
+                      Dimens.boxWidth2,
+                      Text(
+                        '${0}'.toCountingFormat(),
+                        style: AppStyles.style13Normal.copyWith(
+                          color: ColorValues.grayColor,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  /// Share Button
+                  Icon(
+                    Icons.share_outlined,
+                    size: Dimens.twenty,
                     color: ColorValues.grayColor,
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
             Dimens.boxHeight8,
           ],
         ),
       );
-
-  GestureDetector _buildCommentCount() {
-    return GestureDetector(
-      onTap: () => RouteManagement.goToPostCommentsView(post.id!),
-      child: RichText(
-        text: TextSpan(
-          children: [
-            TextSpan(
-              text: '${post.commentsCount}'.toCountingFormat(),
-              style: AppStyles.style13Bold.copyWith(
-                color: Theme.of(Get.context!).textTheme.bodyText1!.color,
-              ),
-            ),
-            TextSpan(
-              text: '  Comments',
-              style: AppStyles.style13Normal.copyWith(
-                color: Theme.of(Get.context!).textTheme.subtitle1!.color,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  GestureDetector _buildLikeCount() {
-    return GestureDetector(
-      onTap: () => RouteManagement.goToPostPostLikedUsersView(post.id!),
-      child: RichText(
-        text: TextSpan(
-          children: [
-            TextSpan(
-              text: '${post.likesCount}'.toCountingFormat(),
-              style: AppStyles.style13Bold.copyWith(
-                color: Theme.of(Get.context!).textTheme.bodyText1!.color,
-              ),
-            ),
-            TextSpan(
-              text: '  Likes',
-              style: AppStyles.style13Normal.copyWith(
-                color: Theme.of(Get.context!).textTheme.subtitle1!.color,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPostTime() {
-    GetTimeAgo.setCustomLocaleMessages('en', CustomMessages());
-    return GetTimeAgoWidget(
-      date: post.createdAt,
-      pattern: 'dd MMM yyyy hh:mm a',
-      builder: (BuildContext context, String value) => Text(
-        value,
-        style: AppStyles.style12Normal.copyWith(
-          color: Theme.of(Get.context!).textTheme.subtitle1!.color,
-        ),
-      ),
-    );
-  }
 
   _showHeaderOptionBottomSheet() => AppUtility.showBottomSheet(
         children: [
