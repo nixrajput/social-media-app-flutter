@@ -7,21 +7,33 @@ part of 'comment.dart';
 // **************************************************************************
 
 abstract class _$CommentCWProxy {
-  Comment id(String id);
+  Comment id(String? id);
 
-  Comment comment(String comment);
+  Comment type(String? type);
 
-  Comment user(User user);
+  Comment comment(String? comment);
 
-  Comment post(String post);
+  Comment user(User? user);
 
-  Comment likesCount(int likesCount);
+  Comment post(String? post);
 
-  Comment commentStatus(String commentStatus);
+  Comment likesCount(int? likesCount);
 
-  Comment createdAt(DateTime createdAt);
+  Comment repliesCount(int? repliesCount);
 
-  Comment updatedAt(DateTime updatedAt);
+  Comment isLiked(bool? isLiked);
+
+  Comment allowLikes(bool? allowLikes);
+
+  Comment allowReplies(bool? allowReplies);
+
+  Comment visibility(String? visibility);
+
+  Comment status(String? status);
+
+  Comment createdAt(DateTime? createdAt);
+
+  Comment updatedAt(DateTime? updatedAt);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `Comment(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -31,11 +43,17 @@ abstract class _$CommentCWProxy {
   /// ````
   Comment call({
     String? id,
+    String? type,
     String? comment,
     User? user,
     String? post,
     int? likesCount,
-    String? commentStatus,
+    int? repliesCount,
+    bool? isLiked,
+    bool? allowLikes,
+    bool? allowReplies,
+    String? visibility,
+    String? status,
     DateTime? createdAt,
     DateTime? updatedAt,
   });
@@ -48,29 +66,46 @@ class _$CommentCWProxyImpl implements _$CommentCWProxy {
   final Comment _value;
 
   @override
-  Comment id(String id) => this(id: id);
+  Comment id(String? id) => this(id: id);
 
   @override
-  Comment comment(String comment) => this(comment: comment);
+  Comment type(String? type) => this(type: type);
 
   @override
-  Comment user(User user) => this(user: user);
+  Comment comment(String? comment) => this(comment: comment);
 
   @override
-  Comment post(String post) => this(post: post);
+  Comment user(User? user) => this(user: user);
 
   @override
-  Comment likesCount(int likesCount) => this(likesCount: likesCount);
+  Comment post(String? post) => this(post: post);
 
   @override
-  Comment commentStatus(String commentStatus) =>
-      this(commentStatus: commentStatus);
+  Comment likesCount(int? likesCount) => this(likesCount: likesCount);
 
   @override
-  Comment createdAt(DateTime createdAt) => this(createdAt: createdAt);
+  Comment repliesCount(int? repliesCount) => this(repliesCount: repliesCount);
 
   @override
-  Comment updatedAt(DateTime updatedAt) => this(updatedAt: updatedAt);
+  Comment isLiked(bool? isLiked) => this(isLiked: isLiked);
+
+  @override
+  Comment allowLikes(bool? allowLikes) => this(allowLikes: allowLikes);
+
+  @override
+  Comment allowReplies(bool? allowReplies) => this(allowReplies: allowReplies);
+
+  @override
+  Comment visibility(String? visibility) => this(visibility: visibility);
+
+  @override
+  Comment status(String? status) => this(status: status);
+
+  @override
+  Comment createdAt(DateTime? createdAt) => this(createdAt: createdAt);
+
+  @override
+  Comment updatedAt(DateTime? updatedAt) => this(updatedAt: updatedAt);
 
   @override
 
@@ -82,57 +117,77 @@ class _$CommentCWProxyImpl implements _$CommentCWProxy {
   /// ````
   Comment call({
     Object? id = const $CopyWithPlaceholder(),
+    Object? type = const $CopyWithPlaceholder(),
     Object? comment = const $CopyWithPlaceholder(),
     Object? user = const $CopyWithPlaceholder(),
     Object? post = const $CopyWithPlaceholder(),
     Object? likesCount = const $CopyWithPlaceholder(),
-    Object? commentStatus = const $CopyWithPlaceholder(),
+    Object? repliesCount = const $CopyWithPlaceholder(),
+    Object? isLiked = const $CopyWithPlaceholder(),
+    Object? allowLikes = const $CopyWithPlaceholder(),
+    Object? allowReplies = const $CopyWithPlaceholder(),
+    Object? visibility = const $CopyWithPlaceholder(),
+    Object? status = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
     Object? updatedAt = const $CopyWithPlaceholder(),
   }) {
     return Comment(
-      id: id == const $CopyWithPlaceholder() || id == null
-          // ignore: unnecessary_non_null_assertion
-          ? _value.id!
+      id: id == const $CopyWithPlaceholder()
+          ? _value.id
           // ignore: cast_nullable_to_non_nullable
-          : id as String,
-      comment: comment == const $CopyWithPlaceholder() || comment == null
-          // ignore: unnecessary_non_null_assertion
-          ? _value.comment!
+          : id as String?,
+      type: type == const $CopyWithPlaceholder()
+          ? _value.type
           // ignore: cast_nullable_to_non_nullable
-          : comment as String,
-      user: user == const $CopyWithPlaceholder() || user == null
-          // ignore: unnecessary_non_null_assertion
-          ? _value.user!
+          : type as String?,
+      comment: comment == const $CopyWithPlaceholder()
+          ? _value.comment
           // ignore: cast_nullable_to_non_nullable
-          : user as User,
-      post: post == const $CopyWithPlaceholder() || post == null
-          // ignore: unnecessary_non_null_assertion
-          ? _value.post!
+          : comment as String?,
+      user: user == const $CopyWithPlaceholder()
+          ? _value.user
           // ignore: cast_nullable_to_non_nullable
-          : post as String,
-      likesCount:
-          likesCount == const $CopyWithPlaceholder() || likesCount == null
-              // ignore: unnecessary_non_null_assertion
-              ? _value.likesCount!
-              // ignore: cast_nullable_to_non_nullable
-              : likesCount as int,
-      commentStatus:
-          commentStatus == const $CopyWithPlaceholder() || commentStatus == null
-              // ignore: unnecessary_non_null_assertion
-              ? _value.commentStatus!
-              // ignore: cast_nullable_to_non_nullable
-              : commentStatus as String,
-      createdAt: createdAt == const $CopyWithPlaceholder() || createdAt == null
-          // ignore: unnecessary_non_null_assertion
-          ? _value.createdAt!
+          : user as User?,
+      post: post == const $CopyWithPlaceholder()
+          ? _value.post
           // ignore: cast_nullable_to_non_nullable
-          : createdAt as DateTime,
-      updatedAt: updatedAt == const $CopyWithPlaceholder() || updatedAt == null
-          // ignore: unnecessary_non_null_assertion
-          ? _value.updatedAt!
+          : post as String?,
+      likesCount: likesCount == const $CopyWithPlaceholder()
+          ? _value.likesCount
           // ignore: cast_nullable_to_non_nullable
-          : updatedAt as DateTime,
+          : likesCount as int?,
+      repliesCount: repliesCount == const $CopyWithPlaceholder()
+          ? _value.repliesCount
+          // ignore: cast_nullable_to_non_nullable
+          : repliesCount as int?,
+      isLiked: isLiked == const $CopyWithPlaceholder()
+          ? _value.isLiked
+          // ignore: cast_nullable_to_non_nullable
+          : isLiked as bool?,
+      allowLikes: allowLikes == const $CopyWithPlaceholder()
+          ? _value.allowLikes
+          // ignore: cast_nullable_to_non_nullable
+          : allowLikes as bool?,
+      allowReplies: allowReplies == const $CopyWithPlaceholder()
+          ? _value.allowReplies
+          // ignore: cast_nullable_to_non_nullable
+          : allowReplies as bool?,
+      visibility: visibility == const $CopyWithPlaceholder()
+          ? _value.visibility
+          // ignore: cast_nullable_to_non_nullable
+          : visibility as String?,
+      status: status == const $CopyWithPlaceholder()
+          ? _value.status
+          // ignore: cast_nullable_to_non_nullable
+          : status as String?,
+      createdAt: createdAt == const $CopyWithPlaceholder()
+          ? _value.createdAt
+          // ignore: cast_nullable_to_non_nullable
+          : createdAt as DateTime?,
+      updatedAt: updatedAt == const $CopyWithPlaceholder()
+          ? _value.updatedAt
+          // ignore: cast_nullable_to_non_nullable
+          : updatedAt as DateTime?,
     );
   }
 }
@@ -158,36 +213,54 @@ class CommentAdapter extends TypeAdapter<Comment> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return Comment(
-      id: fields[0] as String,
-      comment: fields[1] as String,
-      user: fields[3] as User,
-      post: fields[2] as String,
-      likesCount: fields[4] as int,
-      commentStatus: fields[5] as String,
-      createdAt: fields[6] as DateTime,
-      updatedAt: fields[7] as DateTime,
+      id: fields[0] as String?,
+      type: fields[1] as String?,
+      comment: fields[2] as String?,
+      user: fields[4] as User?,
+      post: fields[3] as String?,
+      likesCount: fields[5] as int?,
+      repliesCount: fields[6] as int?,
+      isLiked: fields[7] as bool?,
+      allowLikes: fields[8] as bool?,
+      allowReplies: fields[9] as bool?,
+      visibility: fields[10] as String?,
+      status: fields[11] as String?,
+      createdAt: fields[12] as DateTime?,
+      updatedAt: fields[13] as DateTime?,
     );
   }
 
   @override
   void write(BinaryWriter writer, Comment obj) {
     writer
-      ..writeByte(8)
+      ..writeByte(14)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
-      ..write(obj.comment)
+      ..write(obj.type)
       ..writeByte(2)
-      ..write(obj.post)
+      ..write(obj.comment)
       ..writeByte(3)
-      ..write(obj.user)
+      ..write(obj.post)
       ..writeByte(4)
-      ..write(obj.likesCount)
+      ..write(obj.user)
       ..writeByte(5)
-      ..write(obj.commentStatus)
+      ..write(obj.likesCount)
       ..writeByte(6)
-      ..write(obj.createdAt)
+      ..write(obj.repliesCount)
       ..writeByte(7)
+      ..write(obj.isLiked)
+      ..writeByte(8)
+      ..write(obj.allowLikes)
+      ..writeByte(9)
+      ..write(obj.allowReplies)
+      ..writeByte(10)
+      ..write(obj.visibility)
+      ..writeByte(11)
+      ..write(obj.status)
+      ..writeByte(12)
+      ..write(obj.createdAt)
+      ..writeByte(13)
       ..write(obj.updatedAt);
   }
 
@@ -207,23 +280,41 @@ class CommentAdapter extends TypeAdapter<Comment> {
 // **************************************************************************
 
 Comment _$CommentFromJson(Map<String, dynamic> json) => Comment(
-      id: json['_id'] as String,
-      comment: json['comment'] as String,
-      user: User.fromJson(json['user'] as Map<String, dynamic>),
-      post: json['post'] as String,
-      likesCount: json['likesCount'] as int,
-      commentStatus: json['commentStatus'] as String,
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      updatedAt: DateTime.parse(json['updatedAt'] as String),
+      id: json['_id'] as String?,
+      type: json['type'] as String?,
+      comment: json['comment'] as String?,
+      user: json['user'] == null
+          ? null
+          : User.fromJson(json['user'] as Map<String, dynamic>),
+      post: json['post'] as String?,
+      likesCount: json['likesCount'] as int?,
+      repliesCount: json['repliesCount'] as int?,
+      isLiked: json['isLiked'] as bool?,
+      allowLikes: json['allowLikes'] as bool?,
+      allowReplies: json['allowReplies'] as bool?,
+      visibility: json['visibility'] as String?,
+      status: json['status'] as String?,
+      createdAt: json['createdAt'] == null
+          ? null
+          : DateTime.parse(json['createdAt'] as String),
+      updatedAt: json['updatedAt'] == null
+          ? null
+          : DateTime.parse(json['updatedAt'] as String),
     );
 
 Map<String, dynamic> _$CommentToJson(Comment instance) => <String, dynamic>{
       '_id': instance.id,
+      'type': instance.type,
       'comment': instance.comment,
       'post': instance.post,
       'user': instance.user,
       'likesCount': instance.likesCount,
-      'commentStatus': instance.commentStatus,
-      'createdAt': instance.createdAt.toIso8601String(),
-      'updatedAt': instance.updatedAt.toIso8601String(),
+      'repliesCount': instance.repliesCount,
+      'isLiked': instance.isLiked,
+      'allowLikes': instance.allowLikes,
+      'allowReplies': instance.allowReplies,
+      'visibility': instance.visibility,
+      'status': instance.status,
+      'createdAt': instance.createdAt?.toIso8601String(),
+      'updatedAt': instance.updatedAt?.toIso8601String(),
     };
