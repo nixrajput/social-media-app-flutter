@@ -3,7 +3,7 @@ description: A social media app using Flutter, Dart, GetX, and REST API that all
 
 publish_to: "none"
 
-version: 1.1.0+32
+version: 1.1.1+33
 
 environment:
   sdk: ^3.14.0
