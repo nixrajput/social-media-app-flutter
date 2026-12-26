@@ -29,37 +29,50 @@ Please follow the [`Code of Conduct`](https://github.com/nixrajput/.github/blob/
 ```bash
 .
 ├── .github
-│   ├── workflows
+│   └── workflows
 |
 ├── android
 |
 ├── assets
 │   ├── fonts
 │   ├── images
+│   ├── rive
+│   └── svgs
 |
 ├── ios
 |
 ├── lib
 │   ├── apis
+│   ├── app_services
+│   ├── app_widgets
 │   ├── constants
+│   ├── e2ee
 │   ├── extensions
-│   ├── global_widgets
 │   ├── helpers
 │   ├── modules
 │   ├── routes
+│   ├── services
 │   ├── translations
-│   
-├── main.dart
+│   ├── utils
+│   └── main.dart
 |
 ├── screenshots
 |
-├── web
+├── test
+|
+├── .fvmrc
 |
 ├── .gitignore
+|
+├── .gitmessage
+|
+├── .metadata
 |
 ├── AGENTS.md
 |
 ├── CHANGELOG.md
+|
+├── CLAUDE.md
 |
 ├── CONTRIBUTING.md
 |
