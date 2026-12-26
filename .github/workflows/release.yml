@@ -1,0 +1,39 @@
+name: Release
+
+# Started by hand only. People download the APK from the newest release, and CI cannot build one,
+# so this makes a draft: add the signed APK, then publish it. Publishing creates the tag.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Draft release
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Draft the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ github.sha }}
+        run: |
+          tag="v$(grep '^version:' pubspec.yaml | tr -d '\r' | awk '{print $2}')"
+          # The list shows drafts too.
+          tags=$(gh release list --limit 100 --json tagName --jq '.[].tagName')
+          if grep -qxF "$tag" <<< "$tags"; then
+            echo "::error::Release $tag already exists."
+            exit 1
+          fi
+          gh release create "$tag" --draft --target "$SHA" --title "$tag" --generate-notes

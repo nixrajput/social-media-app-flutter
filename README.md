@@ -80,7 +80,7 @@ Rippl is a social media application developed using Flutter and managed with the
 3. Navigate to the project directory:
 
     ```bash
-    cd social-media-app
+    cd social-media-app-flutter
     ```
 
 4. Install dependencies:
@@ -128,7 +128,7 @@ If you would like to contribute to this project, feel free to fork the repositor
 
 ## License
 
-This project is licensed under the GPL-3.0 license - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the GPL-3.0 license - see the [LICENSE](LICENSE.md) file for details.
 
 ## Sponsor Me
 

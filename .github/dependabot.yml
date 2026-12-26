@@ -1,0 +1,61 @@
+# Flutter itself is not covered: .fvmrc changes by hand. The family groups hold packages that must move together.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: quarterly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: pub
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      copy-with:
+        patterns: ["copy_with_extension", "copy_with_extension_*"]
+      firebase:
+        patterns: ["firebase_*"]
+      hive:
+        patterns: ["hive_ce", "hive_ce_*"]
+      json:
+        patterns: ["json_annotation", "json_serializable"]
+      pub:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      pub-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      gradle:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      gradle-security:
+        applies-to: security-updates
+        patterns: ["*"]
