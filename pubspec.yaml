@@ -19,21 +19,21 @@ dependencies:
 
   talker_flutter: 5.2.0
 
-  flutter_svg: 2.5.0
+  flutter_svg: 2.5.1
   image_picker: 1.2.4
-  image_cropper: 14.0.0
+  image_cropper: 14.1.0
   photo_view: 0.15.0
-  cached_network_image: 4.0.7
+  cached_network_image: 4.1.2
   flutter_carousel_widget: 4.0.2
 
   flutter_animate: 4.5.2
-  rive: 0.14.11
+  rive: 0.15.0
 
   connectivity_plus: 7.3.2
   intl: 0.20.3
   get_time_ago: 3.0.2
 
-  http: 1.6.0
+  http: 1.7.0
 
   cloudinary: 2.1.2
   r_upgrade: 0.4.2
@@ -47,21 +47,21 @@ dependencies:
   flutter_linkify: 6.0.0
   share_plus: 13.3.1
 
-  flutter_local_notifications: 23.0.4
+  flutter_local_notifications: 23.2.0
   firebase_core: 5.2.0
   firebase_messaging: 17.1.0
 
-  better_player: 1.39.0
+  better_player: 1.39.1
 
   path: 1.9.1
-  file_picker: 13.4.1
-  path_provider: 2.1.6
+  file_picker: 13.6.3
+  path_provider: 2.1.7
   flutter_markdown_plus: 1.0.12
   flutter_image_compress: 2.5.1
   video_compress_ds: 3.1.6
 
   flutter_screenutil: 5.9.3
-  permission_handler: 13.0.2
+  permission_handler: 13.1.1
   flutter_datetime_picker_plus: 3.0.1
 
   # State Management
@@ -79,7 +79,7 @@ dev_dependencies:
   flutter_launcher_icons: 0.14.4
   flutter_native_splash: 2.4.8
 
-  build_runner: 2.17.1
+  build_runner: 2.17.2
   hive_ce_generator: 1.12.1
   json_serializable: 6.15.2
   copy_with_extension_gen: 18.0.1
